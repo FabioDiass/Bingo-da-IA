@@ -341,7 +341,8 @@ function route(){
   if(card)sleep();else wake()}
 addEventListener('hashchange',route);
 const flags=()=>{const w=$('flags').getBoundingClientRect().width,n=Math.ceil(w/34);$('flags').innerHTML=`<path d="M0 3H${w}" stroke="#fff" stroke-width="2"/>`+[...Array(n)].map((_,i)=>`<path d="M${i*34+4} 3h26v31l-13-10-13 10z" fill="${['#ffd23f','#d97757','#fff','#e0457b'][i%4]}"/>`).join('')};
-const ro=new ResizeObserver(flags);ro.observe($('flags'));
+/* Sem ResizeObserver: em navegador antigo ele não dispara para um SVG vazio. */
+flags();addEventListener('resize',flags);addEventListener('load',flags);
 
 function start(d){
   try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
