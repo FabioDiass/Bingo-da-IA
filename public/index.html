@@ -8,9 +8,11 @@
 <meta name="theme-color" content="#0a6b74">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0a6b74,#05333a);--deep:light-dark(#075058,#03242a);--paper:light-dark(#fff,#f3f0ea);--ink:#14282b;--sun:#ffd23f;--coral:#d97757;--line:#c9d6d7;
+:root{color-scheme:light dark;--bg:#0a6b74;--deep:#075058;--paper:#fff;--ink:#14282b;--sun:#ffd23f;--coral:#d97757;--line:#c9d6d7;
 --B:#2a63d6;--I:#c62f45;--N:#6b3fb0;--G:#1d7a3e;--O:#b8480b;--show:'Lilita One','Arial Rounded MT Bold',Impact,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Cores simples de propósito: navegador de TV antigo não entende light-dark(). */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#05333a;--deep:#03242a;--paper:#f3f0ea}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#05333a;--deep:#03242a;--paper:#f3f0ea}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -47,7 +49,7 @@ main{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 48px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .grid span{background:var(--c);color:#fff;text-align:center;font:400 30px/46px var(--show);border-radius:9px}
 .grid button,.grid u{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radius:9px;background:#fff;border:2px solid var(--line);font:400 clamp(24px,7.4vw,32px) var(--show);display:grid;place-items:center;text-decoration:none;touch-action:manipulation;color:var(--ink)}
-.grid .on::before{content:"";position:absolute;inset:5%;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;background:var(--coral);opacity:.62;animation:stamp .18s ease-out}
+.grid .on::before{content:"";position:absolute;top:5%;left:5%;right:5%;bottom:5%;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;background:var(--coral);opacity:.62;animation:stamp .18s ease-out}
 .grid u.free{font:700 13px Rubik,sans-serif}
 .grid :focus-visible{outline-color:#0a6b74}
 @keyframes stamp{from{transform:scale(1.5);opacity:0}}
@@ -70,6 +72,7 @@ dialog .ghost{background:#075058}
 #copy{background:#e3edee}
 @media(min-width:700px){.board div div{grid-template-columns:repeat(15,minmax(0,1fr))}h1{font-size:36px}}
 @media(min-width:1000px){.host{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.host #side{padding-top:20px}.board div div{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:1500px){main{max-width:1760px}#stage{max-height:62vh}h1{font-size:44px}h2{font-size:36px}nav a,.host button,.host select{font-size:20px}.host .go{font-size:32px;min-height:76px}.host{gap:48px}.board{gap:12px}.board>div{grid-template-columns:60px minmax(0,1fr)}.board b{font-size:38px}.board i{font-size:26px;line-height:52px}.ball{width:60px;height:60px;font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -337,7 +340,7 @@ function route(){
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',(a.hash==='#cartela')===card));
   if(card)sleep();else wake()}
 addEventListener('hashchange',route);
-const flags=()=>{const w=$('flags').clientWidth,n=Math.ceil(w/34);$('flags').innerHTML=`<path d="M0 3H${w}" stroke="#fff" stroke-width="2"/>`+[...Array(n)].map((_,i)=>`<path d="M${i*34+4} 3h26v31l-13-10-13 10z" fill="${['#ffd23f','#d97757','#fff','#e0457b'][i%4]}"/>`).join('')};
+const flags=()=>{const w=$('flags').getBoundingClientRect().width,n=Math.ceil(w/34);$('flags').innerHTML=`<path d="M0 3H${w}" stroke="#fff" stroke-width="2"/>`+[...Array(n)].map((_,i)=>`<path d="M${i*34+4} 3h26v31l-13-10-13 10z" fill="${['#ffd23f','#d97757','#fff','#e0457b'][i%4]}"/>`).join('')};
 const ro=new ResizeObserver(flags);ro.observe($('flags'));
 
 function start(d){
