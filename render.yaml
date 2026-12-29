@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bingo-da-ia
+    runtime: static
+    buildCommand: echo "sem build"
+    staticPublishPath: ./public

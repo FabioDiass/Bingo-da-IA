@@ -9,6 +9,13 @@ Bingo de 75 bolas no navegador. Um robozinho gira o globo e canta os números; c
 Não há servidor: os celulares não recebem as bolas automaticamente, cada jogador ouve e marca.
 O código gera sempre a mesma cartela, por isso a conferência funciona.
 
-Para usar, publique `index.html` e `qrcode.js` em qualquer hospedagem estática (GitHub Pages, por exemplo).
+## Colocar na internet (Render, gratuito)
 
-`qrcode.js` é a biblioteca [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, licença MIT.
+1. Em https://dashboard.render.com, escolha New > Blueprint e selecione este repositório. O `render.yaml` já traz a configuração.
+2. Abra o endereço `.onrender.com` que aparecer no painel. O QR code de "Chamar jogadores" já usa esse endereço.
+
+É um site estático: não dorme quando fica parado.
+
+Para testar no computador: `python3 -m http.server -d public`.
+
+`public/qrcode.js` é a biblioteca [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, licença MIT.
