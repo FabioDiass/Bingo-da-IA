@@ -2,6 +2,8 @@
 
 Bingo de 75 bolas no navegador. Um robozinho gira o globo e canta os números; cada pessoa marca a própria cartela no celular.
 
+**Jogar:** https://bingo-da-ia.onrender.com
+
 - **Sorteio** (`#sorteio`): abra na TV, no computador ou no celular de quem comanda. "Chamar jogadores" mostra o QR code.
 - **Minha cartela** (`#cartela`): cada celular recebe cartelas próprias, de 1 a 4, e guarda as marcas.
 - **Conferir cartela**: quem fez bingo diz o código da cartela; o sorteio confere com as bolas que saíram.
